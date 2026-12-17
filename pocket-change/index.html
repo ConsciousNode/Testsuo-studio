@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pocket Change — a first piece for the studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Georgia,serif;background:radial-gradient(circle at 50% 20%,#3a2d20,#17110c 70%);color:#f3e7d3;display:grid;place-items:center;padding:24px}
+main{max-width:760px;text-align:center}h1{font-size:clamp(2.2rem,7vw,4.5rem);margin:.1em 0;font-weight:normal;letter-spacing:.02em}
+.sub{opacity:.82;font-style:italic;margin-bottom:34px}.coins{display:flex;gap:clamp(24px,8vw,90px);justify-content:center;align-items:center;flex-wrap:wrap}
+button{border:0;background:none;color:inherit;cursor:pointer;font:inherit}.coin{width:190px;height:190px;border-radius:50%;display:grid;place-items:center;position:relative;transition:transform .5s;box-shadow:0 18px 45px #0009,inset 0 0 0 8px #0003,inset 0 0 35px #0007}
+button:hover .coin,button:focus-visible .coin{transform:translateY(-6px) rotate(-2deg)}button:focus-visible{outline:2px solid #e8c476;outline-offset:8px;border-radius:50%}
+.roman{background:radial-gradient(circle at 35% 30%,#8fae7d,#4d6b4a 45%,#26351f);clip-path:polygon(8% 18%,58% 2%,96% 35%,78% 88%,30% 100%,2% 62%)}
+.kopek{background:radial-gradient(circle at 35% 30%,#e8d9a0,#b59a55 50%,#6f5a2c)}
+.face{font-size:4.6rem;line-height:1;text-shadow:0 2px 3px #0008}.small{display:block;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;margin-top:8px}
+label{display:block;margin-top:14px;font-size:.9rem;opacity:.85}.line{height:1px;background:linear-gradient(90deg,transparent,#c9a45c,transparent);margin:36px auto 22px;max-width:560px}
+#story{min-height:7.5em;font-size:1.13rem;line-height:1.65;max-width:620px;margin:auto}.foot{margin-top:28px;font-size:.85rem;opacity:.65}
+</style></head><body><main>
+<p>🧪 first piece, whenever it feels right</p><h1>Pocket Change</h1>
+<p class="sub">two time capsules, one pocket</p>
+<div class="coins">
+<button id="roman" aria-label="Tell the Roman coin story"><span class="coin roman"><span><span class="face">◐</span><span class="small">cut bronze</span></span></span><label>c. 50 BC – AD 400 · $5</label></button>
+<button id="kopek" aria-label="Tell the Soviet coin story"><span class="coin kopek"><span><span class="face">3</span><span class="small">kopek · ~1973</span></span></span><label>one soda, with syrup · $10</label></button>
+</div><div class="line"></div>
+<p id="story">Tap a coin. Neither one can buy anything anymore, which is exactly why they can tell the truth.</p>
+<p class="foot">One HTML file. Zero dependencies. Same naked apes, same habits, same pocket change.</p>
+</main><script>
+const s=document.querySelector('#story');
+document.querySelector('#roman').onclick=()=>s.textContent='Somebody needed smaller change than the smallest coin, so they cut one. Two millennia later, another ape found the fragment in an antique store for five dollars and held it up to the light. Authenticity is the whole question; the grade never mattered.';
+document.querySelector('#kopek').onclick=()=>s.textContent='Minted to be exactly the right change for a Soviet soda, spent innumerable times, then carried across an ocean by a woman sailing solo with her dogs. A fifteen- or sixteen-year-old walking a Michigan pier fell in love with it on her little tray. Worth every penny.';
+</script></body></html>
